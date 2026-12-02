@@ -3,26 +3,28 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Http\Requests\RegisterRequest;
 use App\Models\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class RegisterController extends Controller
 {
-    public function create()
+    public function create(): View
     {
         return view('auth.register');
     }
 
-    public function store(RegisterRequest $request)
+    public function store(RegisterRequest $request): RedirectResponse
     {
-        $user = User::create($request->safe()->only(['name', 'email', 'password']));
-
+        $user = User::create($request->safe()
+            ->only(['name', 'email', 'password']));
         Auth::login($user);
-
         $request->session()->regenerate();
-        return redirect()->route('applicant.dashboard')
-            ->with('success', 'Welcome, ' . $user->name . '! Your applicant account has been created.');
+
+        return redirect()
+            ->intended(route('applicant.dashboard'))
+            ->with('success', 'Welcome, '.$user->name.'! Your account has been created.');
     }
 }
