@@ -16,10 +16,48 @@
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="{{ route('home') }}">Home</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" aria-current="page" href="{{ route('admin.dashboard') }}">Admin Dashboard</a>
-                    </li>
-                </ul>
+                @auth
+                        @if (auth()->user()->isAdmin())
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('admin.dashboard') }}">Admin
+                                    Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('admin.programs.index') }}"
+                                >Programs</a>
+                            </li>
+                        @else
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('applicant.dashboard') }}">My
+                                    Application</a>
+                            </li>
+                        @endif
+                    @endauth
+
+
+                    <ul class="nav navbar-nav">
+                        @guest
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('login') }}">Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('register') }}">Sign Up</a>
+                            </li>
+                        @endguest
+
+                        @auth
+                            <li class="nav-item">
+                                <span class="nav-link">{{ auth()
+                                ->user()->name }}</span>
+                            </li>
+                            <li class="nav-item">
+                                <form action="{{ route('logout') }}" method="post">
+                                    @csrf
+                                    <button type="submit" class="btn btn-sm btn-solid theme-secondary">Logout</button>
+                                </form>
+                            </li>
+                        @endauth
+                    </ul>
             </div>
         </dialog>
     </div>

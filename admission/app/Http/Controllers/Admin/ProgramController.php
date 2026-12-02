@@ -13,7 +13,7 @@ class ProgramController extends Controller
      */
     public function index()
     {
-        $programs = Program::all();
+        $programs = Program::paginate(10);
         return view("admin.programs.index", compact('programs'));
     }
 
@@ -38,7 +38,7 @@ class ProgramController extends Controller
             'is_active' => ['required', 'boolean']
         ]);
 
-       Program::create($validated);
+    Program::create($validated);
 
         return redirect()->route('admin.programs.index')->with('success', 'Program Added Successfully');
     
@@ -65,7 +65,7 @@ class ProgramController extends Controller
      */
     public function update(Request $request, Program $program)
     {
-         $validated = $request->validate([
+        $validated = $request->validate([
             'code' => ['required', 'string', 'max:20', 'unique:programs,code'],
             'name' => ['required', 'string', 'max:255'],
             'college' => ['required', 'string', 'max:255'],
